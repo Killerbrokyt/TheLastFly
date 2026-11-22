@@ -9,7 +9,6 @@ public class CollisionManager : MonoBehaviour
     [Header("Particles Settings")]
     [SerializeField] private ParticleSystem landingParticleSystem;
     [SerializeField] private ParticleSystem explosionParticleSystem;
-    bool isControllable = true;
     AudioSource audioSource;
     PlayerMovement playerMovement;
     PlayerHealthManager playerHealthManager;
@@ -23,13 +22,6 @@ public class CollisionManager : MonoBehaviour
         playerShooting = GetComponent<PlayerShooting>();
     }
 
-    private void Update()
-    {
-        if (!isControllable) {
-            playerMovement.StopControlling();
-        }
-    }
-
     private void OnCollisionEnter(Collision collision)
     {
         if (collision != null) 
@@ -40,7 +32,7 @@ public class CollisionManager : MonoBehaviour
                     Debug.Log("Empezo");
                     break;
                 case "LandingPad":
-                    isControllable = false;
+                    playerMovement.StopControlling();
                     audioSource.Stop();
                     audioSource.PlayOneShot(landingAudio);
                     landingParticleSystem.Play();
@@ -50,7 +42,7 @@ public class CollisionManager : MonoBehaviour
                     // isControllable = false;
                     // audioSource.Stop();
                     // audioSource.PlayOneShot(explosionAudio);
-                    explosionParticleSystem.Play();
+                    // explosionParticleSystem.Play();
                     break;
                 case "Bomb":
                     if (collision.gameObject.TryGetComponent(out BombController bomb) && bomb.Explode())

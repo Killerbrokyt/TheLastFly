@@ -6,26 +6,36 @@ public class PlayerMovement : MonoBehaviour
 {
     [Header("Input Actions")]
     [SerializeField] private InputAction thrust;
-    [SerializeField] private InputAction rotation;
+    [SerializeField] private InputAction move;
     [SerializeField] private InputAction shoot;
+    [SerializeField] private InputAction blink;
+
     [Header("Movement Settings")]
-    [SerializeField] private float moveForce = 10f;
-    [SerializeField] private float rotationForce = 0.5f;
+    [SerializeField] private float moveForce = 5f;
+    [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private ParticleSystem thrustParticleSystem;
 
     [Header("Audio Settings")]
     [SerializeField] private AudioClip thrustAudioClip;
 
+    [Header("Animation")]
+    [SerializeField] private Animator flyAnimator;
+    [SerializeField] private string flapStateName = "Aleteo";
+    private int flapStateHash;
+
     Rigidbody rb;
     AudioSource audioSource;
     PlayerShooting playerShooting;
     bool isControlling = true;
+    bool thrustRequested = false;
+    
 
     void OnEnable()
     {
         thrust.Enable();
-        rotation.Enable();
+        move.Enable();
         shoot.Enable();
+        blink.Enable();
     }
 
     void Start()
@@ -33,14 +43,30 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         audioSource = GetComponent<AudioSource>();
         playerShooting = GetComponent<PlayerShooting>();
+        rb.freezeRotation = true;
+        if (flyAnimator == null) flyAnimator = GetComponentInChildren<Animator>();
+        flapStateHash = Animator.StringToHash(flapStateName);
+    }
+
+    private void Update()
+    {
+        if (!isControlling) return;
+        if (thrust.WasPressedThisFrame()) thrustRequested = true;
     }
 
     void FixedUpdate()
     {
         if (!isControlling) return;
         ProcessThrust();
-        ProcessRotation();
+        ProcessMove();
         ProcessShooting();
+        ProcessBlink();
+    }
+
+    private void ProcessBlink()
+    {
+        // if(blink.IsPressed()) 
+            
     }
 
     private void ProcessShooting()
@@ -48,67 +74,41 @@ public class PlayerMovement : MonoBehaviour
         if (shoot.IsPressed()) playerShooting.Shoot();
     }
 
-    private void ProcessRotation()
+    private void ProcessMove()
     {
-        rb.freezeRotation = true; // freezing rotation so we can manually rotate
-        float rotationValue = rotation.ReadValue<float>();
-        if (rotationValue < 0)
-        {
-            RotateRight();
-        } else if(rotationValue > 0) 
-        {
-            RotateLeft();
-        }else
-        {
-            StopRotation();
-        }
-    }
+        float input = move.ReadValue<float>();
+        if (input == 0) return;
 
-    private void StopRotation()
-    {
-        
-    }
-
-    private void RotateLeft()
-    {
-        transform.Rotate(Vector3.back * rotationForce);
-    }
-
-    private void RotateRight()
-    {
-        transform.Rotate(Vector3.forward * rotationForce);
+        Vector3 newPosition = rb.position + Vector3.right * (input * moveSpeed * Time.fixedDeltaTime);
+        rb.MovePosition(newPosition);
     }
 
     private void ProcessThrust()
     {
-        if (thrust.IsPressed())
+        if (thrustRequested)
         {
             StartThrusting();
+            thrustRequested = false;
         } else
         {
             StopThrusting();
         }
     }
 
-    private void StopThrusting()
-    {
-        // TODO: Stop Particles, Stop Sound
-        thrustParticleSystem.Stop();
-        audioSource.Stop();
-    }
-
     private void StartThrusting()
     {
-        rb.AddRelativeForce(Vector3.up * moveForce);
-        if (thrustParticleSystem.isPlaying)
-        {
-            thrustParticleSystem.Play();
-        }
+        Vector3 v = rb.linearVelocity;
+        rb.linearVelocity = v - Vector3.Project(v, transform.up);
+        rb.AddRelativeForce(Vector3.up * moveForce, ForceMode.Impulse);
+        thrustParticleSystem.Play();
+        audioSource.PlayOneShot(thrustAudioClip);
+        flyAnimator.Play(flapStateHash, 0, 0f);
+    }
 
-        if (!audioSource.isPlaying)
-        {
-            audioSource.PlayOneShot(thrustAudioClip);
-        }
+    private void StopThrusting()
+    {
+        thrustParticleSystem.Stop();
+        audioSource.Stop();
     }
 
     public void StopControlling()

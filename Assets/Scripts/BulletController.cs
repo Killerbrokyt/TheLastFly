@@ -47,7 +47,6 @@ public class BulletController : MonoBehaviour
         if (hasImpacted) return;
         hasImpacted = true;
 
-        // El impacto manda: cancelamos el timer de vida para que no corte las partículas
         CancelInvoke(nameof(DesactivateBullet));
 
         if (other.CompareTag("Explosion") && other.TryGetComponent(out EnemyHeathManager enemy))
@@ -55,11 +54,9 @@ public class BulletController : MonoBehaviour
             enemy.Impacted(damage);
         }
 
-        if (other.CompareTag("Bomb"))
+        if (other.CompareTag("Bomb") && other.TryGetComponent(out BombController bomb))
         {
-            if (other.TryGetComponent(out SphereCollider sphere)) sphere.enabled = true;
-            if (other.TryGetComponent(out ParticleSystem ps)) ps.Play();
-            Destroy(other.gameObject, 3f);
+            bomb.Explode();
         }
 
         StartCoroutine(DeactivateAfterParticles());

@@ -14,11 +14,24 @@ public class PlayerHealthManager : MonoBehaviour
     [SerializeField] private AudioClip explosionAudio;
     PlayerMovement playerMovement;
 
+    [Header("Invulnerability Effect")]
+    [SerializeField] private Renderer [] shipRenderers;
+    [SerializeField] private Color invulnerableColor = new Color(0.5f, 0.1f, 0.1f);
+    [SerializeField] private int flashCount = 4;
+
+    private Color [] originalColors;
+
     private void Start()
     {
         playerMovement = GetComponent<PlayerMovement>();
         audioSource = GetComponent<AudioSource>();
         current_health = max_Health;
+
+        originalColors = new Color [shipRenderers.Length];
+        for (int i = 0; i < shipRenderers.Length; i++)
+        {
+            originalColors [i] = shipRenderers [i].material.color;
+        }
     }
 
     public void Impacted()
@@ -39,8 +52,27 @@ public class PlayerHealthManager : MonoBehaviour
     private IEnumerator Invulnerability()
     {
         isInvulnerable = true;
-        yield return new WaitForSeconds(invulnerableTime);
+
+        // Cada parpadeo = un tramo rojo + un tramo normal
+        float step = invulnerableTime / (flashCount * 2);
+
+        for (int i = 0; i < flashCount; i++)
+        {
+            SetFlash(true);
+            yield return new WaitForSeconds(step);
+            SetFlash(false);
+            yield return new WaitForSeconds(step);
+        }
+
         isInvulnerable = false;
+    }
+
+    private void SetFlash(bool on)
+    {
+        for (int i = 0; i < shipRenderers.Length; i++)
+        {
+            shipRenderers [i].material.color = on ? invulnerableColor : originalColors [i];
+        }
     }
 
     public void HealPlayer()

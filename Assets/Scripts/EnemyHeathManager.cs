@@ -7,6 +7,7 @@ public class EnemyHeathManager : MonoBehaviour
     private int currentHealth;
     [SerializeField] private float deadTime = 1f;
     [SerializeField] private ParticleSystem deadParticleSystem;
+    private bool isDead = false;
 
     private void Start()
     {
@@ -15,6 +16,7 @@ public class EnemyHeathManager : MonoBehaviour
 
     public void Impacted(int bulletDamage)
     {
+        if (isDead) return;
         currentHealth -= bulletDamage;
         if (currentHealth <= 0)
         {
@@ -24,6 +26,7 @@ public class EnemyHeathManager : MonoBehaviour
 
     public IEnumerator Dead()
     {
+        isDead = true;
         deadParticleSystem.Play();
         yield return new WaitForSeconds(deadTime);
         Destroy(gameObject);

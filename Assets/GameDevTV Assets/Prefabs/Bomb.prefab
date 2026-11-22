@@ -2420,3 +2420,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1df2834eb5e477f41b286563d5eab75a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombController
+  explosionParticles: {fileID: 7799660848794706035}
+  explosionArea: {fileID: 5460351302587449491}
+  destroyDelay: 3

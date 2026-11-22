@@ -1,7 +1,7 @@
 using UnityEngine;
 using DG.Tweening;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class IncrementalObject : MonoBehaviour
 {
     [SerializeField] private float maxScale = 2f;
     [SerializeField] private float time = 2f;
