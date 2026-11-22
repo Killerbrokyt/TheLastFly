@@ -645,6 +645,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!23 &498773058 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -8975808910970595158, guid: 948b0c5e0cd468b44bdded750c451110, type: 3}
+  m_PrefabInstance: {fileID: 533307704}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &533307704
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1140,6 +1145,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: edd360c29af244b4bb3a466d54f69679, type: 3}
+--- !u!23 &1156808781 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2491146199310904175, guid: 948b0c5e0cd468b44bdded750c451110, type: 3}
+  m_PrefabInstance: {fileID: 533307704}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1167436772
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1806,6 +1816,11 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!23 &1759917389 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 948b0c5e0cd468b44bdded750c451110, type: 3}
+  m_PrefabInstance: {fileID: 533307704}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1759917391 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 948b0c5e0cd468b44bdded750c451110, type: 3}
@@ -1905,6 +1920,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.18338966, y: 1.590538, z: 1.1548939}
   m_Center: {x: -0.004260063, y: -0.003213197, z: -0.03479436}
+--- !u!23 &2001293337 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 172462574643583327, guid: 948b0c5e0cd468b44bdded750c451110, type: 3}
+  m_PrefabInstance: {fileID: 533307704}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2096942199 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 619995058692632593, guid: 948b0c5e0cd468b44bdded750c451110, type: 3}
+  m_PrefabInstance: {fileID: 533307704}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2130132639 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3938124357353465186, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
@@ -1964,6 +1989,14 @@ MonoBehaviour:
   impactDamage: 25
   lifeHealed: 50
   explosionAudio: {fileID: 8300000, guid: 558c923360273194ab2b15484e4bff5a, type: 3}
+  shipRenderers:
+  - {fileID: 1759917389}
+  - {fileID: 1156808781}
+  - {fileID: 2001293337}
+  - {fileID: 2096942199}
+  - {fileID: 498773058}
+  invulnerableColor: {r: 0.6037736, g: 0, b: 0, a: 1}
+  flashCount: 4
 --- !u!1001 &7173777329201430726
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2097,6 +2130,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3938124357353465186, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
       propertyPath: moveForce
       value: 5
@@ -2106,12 +2143,20 @@ PrefabInstance:
       value: Move
       objectReference: {fileID: 0}
     - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
+      propertyPath: blink.m_Name
+      value: Blink
+      objectReference: {fileID: 0}
+    - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
       propertyPath: shoot.m_Name
       value: Shoot
       objectReference: {fileID: 0}
     - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
       propertyPath: move.m_SingletonActionBindings.Array.size
       value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
+      propertyPath: blink.m_SingletonActionBindings.Array.size
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
       propertyPath: shoot.m_SingletonActionBindings.Array.size
@@ -2152,6 +2197,14 @@ PrefabInstance:
     - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
       propertyPath: move.m_SingletonActionBindings.Array.data[8].m_Id
       value: c71568fe-c4a9-4d6d-b226-b29aed666d04
+      objectReference: {fileID: 0}
+    - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
+      propertyPath: blink.m_SingletonActionBindings.Array.data[0].m_Id
+      value: f91f207a-2ee0-432b-b55a-5a41e05951dc
+      objectReference: {fileID: 0}
+    - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
+      propertyPath: blink.m_SingletonActionBindings.Array.data[1].m_Id
+      value: 826450ae-ed65-484a-983c-9f7c65901d02
       objectReference: {fileID: 0}
     - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
       propertyPath: shoot.m_SingletonActionBindings.Array.data[0].m_Id
@@ -2234,6 +2287,14 @@ PrefabInstance:
       value: <Gamepad>/leftStick/right
       objectReference: {fileID: 0}
     - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
+      propertyPath: blink.m_SingletonActionBindings.Array.data[0].m_Path
+      value: <Keyboard>/q
+      objectReference: {fileID: 0}
+    - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
+      propertyPath: blink.m_SingletonActionBindings.Array.data[1].m_Path
+      value: <Gamepad>/buttonWest
+      objectReference: {fileID: 0}
+    - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
       propertyPath: move.m_SingletonActionBindings.Array.data[0].m_Flags
       value: 4
       objectReference: {fileID: 0}
@@ -2312,6 +2373,14 @@ PrefabInstance:
     - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
       propertyPath: move.m_SingletonActionBindings.Array.data[8].m_Action
       value: Move
+      objectReference: {fileID: 0}
+    - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
+      propertyPath: blink.m_SingletonActionBindings.Array.data[0].m_Action
+      value: Blink
+      objectReference: {fileID: 0}
+    - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
+      propertyPath: blink.m_SingletonActionBindings.Array.data[1].m_Action
+      value: Blink
       objectReference: {fileID: 0}
     - target: {fileID: 8486466008652664856, guid: 600eb22cc2859da4ea73d34450ecfb03, type: 3}
       propertyPath: shoot.m_SingletonActionBindings.Array.data[0].m_Action

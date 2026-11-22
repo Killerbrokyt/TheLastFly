@@ -44,6 +44,8 @@ public class BulletController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (other.CompareTag("Recharge") || other.CompareTag("Heal") || other.CompareTag("Player"))  return;
+
         if (hasImpacted) return;
         hasImpacted = true;
 

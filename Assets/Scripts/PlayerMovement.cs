@@ -23,6 +23,14 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private string flapStateName = "Aleteo";
     private int flapStateHash;
 
+    [Header("Blink Settings")]
+    [SerializeField] private float blinkDistance = 4f;
+    [SerializeField] private float blinkCooldown = 1f;
+
+    bool blinkRequested = false;
+    float lastBlinkTime = -Mathf.Infinity;
+    float facingDirection = 1f;
+
     Rigidbody rb;
     AudioSource audioSource;
     PlayerShooting playerShooting;
@@ -52,6 +60,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (!isControlling) return;
         if (thrust.WasPressedThisFrame()) thrustRequested = true;
+        if (blink.WasPressedThisFrame()) blinkRequested = true;
     }
 
     void FixedUpdate()
@@ -65,8 +74,16 @@ public class PlayerMovement : MonoBehaviour
 
     private void ProcessBlink()
     {
-        // if(blink.IsPressed()) 
-            
+        if (!blinkRequested) return;
+        blinkRequested = false;
+
+        if (Time.time - lastBlinkTime < blinkCooldown) return;
+        lastBlinkTime = Time.time;
+
+        Vector3 direction = Vector3.right * facingDirection;
+        float distance = blinkDistance;
+
+        rb.position += direction * distance;
     }
 
     private void ProcessShooting()
@@ -78,6 +95,8 @@ public class PlayerMovement : MonoBehaviour
     {
         float input = move.ReadValue<float>();
         if (input == 0) return;
+
+        facingDirection = Mathf.Sign(input);
 
         Vector3 newPosition = rb.position + Vector3.right * (input * moveSpeed * Time.fixedDeltaTime);
         rb.MovePosition(newPosition);
