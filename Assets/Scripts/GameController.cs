@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class GameController : MonoBehaviour
 {
     bool levelFinished = false;
-    private const int lastLevel = 4;
+    private const int lastLevel = 3;
 
     void NextLevel()
     {
