@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using DG.Tweening;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -26,6 +27,10 @@ public class PlayerMovement : MonoBehaviour
     [Header("Blink Settings")]
     [SerializeField] private float blinkDistance = 4f;
     [SerializeField] private float blinkCooldown = 1f;
+    [SerializeField] private CanvasGroup blackScreen;
+    [SerializeField] private float fadeInTime = 0.1f;
+    [SerializeField] private float blackHoldTime = 0.05f;
+    [SerializeField] private float fadeOutTime = 0.2f;
 
     bool blinkRequested = false;
     float lastBlinkTime = -Mathf.Infinity;
@@ -36,7 +41,9 @@ public class PlayerMovement : MonoBehaviour
     PlayerShooting playerShooting;
     bool isControlling = true;
     bool thrustRequested = false;
-    
+    Quaternion rightRotation;
+    Quaternion leftRotation;
+
 
     void OnEnable()
     {
@@ -54,6 +61,8 @@ public class PlayerMovement : MonoBehaviour
         rb.freezeRotation = true;
         if (flyAnimator == null) flyAnimator = GetComponentInChildren<Animator>();
         flapStateHash = Animator.StringToHash(flapStateName);
+        rightRotation = transform.rotation;
+        leftRotation = Quaternion.Euler(0f, 180f, 0f) * rightRotation;
     }
 
     private void Update()
@@ -80,10 +89,15 @@ public class PlayerMovement : MonoBehaviour
         if (Time.time - lastBlinkTime < blinkCooldown) return;
         lastBlinkTime = Time.time;
 
-        Vector3 direction = Vector3.right * facingDirection;
-        float distance = blinkDistance;
+        float direction = facingDirection;
 
-        rb.position += direction * distance;
+        DOTween.Sequence()                                  // Hace la animación de fundido a negro
+            .Append(blackScreen.DOFade(1f, fadeInTime))                      
+            .AppendCallback(() =>                                            
+                rb.position += Vector3.right * (direction * blinkDistance))
+            .AppendInterval(blackHoldTime)                                   
+            .Append(blackScreen.DOFade(0f, fadeOutTime))                     
+            .SetLink(gameObject);
     }
 
     private void ProcessShooting()
@@ -97,6 +111,7 @@ public class PlayerMovement : MonoBehaviour
         if (input == 0) return;
 
         facingDirection = Mathf.Sign(input);
+        transform.rotation = facingDirection > 0 ? rightRotation : leftRotation;
 
         Vector3 newPosition = rb.position + Vector3.right * (input * moveSpeed * Time.fixedDeltaTime);
         rb.MovePosition(newPosition);
