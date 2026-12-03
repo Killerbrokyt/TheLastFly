@@ -1,8 +1,9 @@
-# 🪰 [Nombre del juego]
+# 🪰 The last fly
+
 
 > Una mosca, una trampa dulce y una casa de la que hay que huir.
 
-<!-- Añade aquí una captura o un GIF del juego: ![Gameplay](docs/gameplay.gif) -->
+<img width="702" height="436" alt="Captura de pantalla 2026-12-03 014925" src="https://github.com/user-attachments/assets/3834204e-dc17-4126-9445-8909c0760624" />
 
 ## 📖 Historia
 
@@ -82,21 +83,11 @@ Los controles se definen con el **Input System** y se pueden cambiar en el Inspe
 | `VolumeSettings` | Sliders de volumen conectados al Audio Mixer |
 | `PauseMenu` | Menú de pausa de los niveles |
 
-## 🖼️ Capturas
-
-<!-- ![Menú](docs/menu.png) -->
-<!-- ![Nivel](docs/nivel.png) -->
-
 ## 👤 Autoría
 
-Creado por **[tu nombre]**. _(completar)_
+Creado por **Daniel Cuenca Calderón**.
 
 ## 🙏 Créditos
 
-- Modelos 3D: _(completar autor y licencia)_
-- Música y efectos de sonido: _(completar autor, fuente y licencia)_
-- Otros recursos: _(completar)_
-
-## 📄 Licencia
-
-_(completar: por ejemplo MIT para el código, y la licencia que corresponda a cada recurso externo)_
+- Modelos 3D: Daniel Cuenca, Unity Asset Store, Dival_830
+- Música y efectos de sonido: Free Sounds
