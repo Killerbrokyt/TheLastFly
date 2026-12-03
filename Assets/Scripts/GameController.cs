@@ -6,7 +6,7 @@ public class GameController : MonoBehaviour
     bool levelFinished = false;
     private const int lastLevel = 3;
 
-    void NextLevel()
+    public void NextLevel()
     {
         if (levelFinished) return;
         levelFinished = true;
@@ -19,9 +19,9 @@ public class GameController : MonoBehaviour
         PlayerPrefs.SetInt("UnlockedLevel", newUnlocked); // Unlock the next level
         PlayerPrefs.Save();
         // Reload the current scene
-        if (currentLevel > lastLevel) // If the player has completed the last level, go back to the main menu
+        if (currentLevel >= lastLevel) // If the player has completed the last level, go back to the main menu
         {
-            SceneManager.LoadScene("Menu"); //TODO: Go to Win Scene
+            SceneManager.LoadScene("MainMenu"); //TODO: Go to Win Scene
         } else
         {
             SceneManager.LoadScene($"Level{currentLevel + 1}"); // Load the next level

@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 
 public class BulletController : MonoBehaviour
 {
@@ -7,14 +6,8 @@ public class BulletController : MonoBehaviour
     [SerializeField] private float bulletLifeTime = 1f;
     [SerializeField] private ParticleSystem bulletParticleSystem;
 
-    private BoxCollider boxCollider;
     private int damage;
     private bool hasImpacted;
-
-    private void Awake()
-    {
-        boxCollider = GetComponent<BoxCollider>();
-    }
 
     public void SetDamage(int bulletDamage)
     {
@@ -23,33 +16,34 @@ public class BulletController : MonoBehaviour
 
     private void OnEnable()
     {
-        // Estado limpio cada vez que sale del pool
         hasImpacted = false;
-        boxCollider.enabled = true;
-        bulletParticleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
-        Invoke(nameof(DesactivateBullet), bulletLifeTime);
+        // Las partículas van activas desde que se lanza la bala hasta que impacta o se desactiva
+        bulletParticleSystem.Clear(true);
+        bulletParticleSystem.Play(true);
+
+        Invoke(nameof(DeactivateBullet), bulletLifeTime);
     }
 
     private void OnDisable()
     {
         CancelInvoke();
-        StopAllCoroutines();
     }
 
-    private void DesactivateBullet()
+    private void DeactivateBullet()
     {
         gameObject.SetActive(false);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Recharge") || other.CompareTag("Heal") || other.CompareTag("Player"))  return;
+        Debug.Log("Bala impacta con: " + other.name, other);
+        if (other.GetComponentInParent<PlayerMovement>() != null) return;
+
+        if (other.CompareTag("Recharge") || other.CompareTag("Heal") || other.CompareTag("MapLimits")) return;
 
         if (hasImpacted) return;
         hasImpacted = true;
-
-        CancelInvoke(nameof(DesactivateBullet));
 
         if (other.CompareTag("Explosion") && other.TryGetComponent(out EnemyHeathManager enemy))
         {
@@ -61,17 +55,6 @@ public class BulletController : MonoBehaviour
             bomb.Explode();
         }
 
-        StartCoroutine(DeactivateAfterParticles());
-    }
-
-    private IEnumerator DeactivateAfterParticles()
-    {
-        boxCollider.enabled = false;
-        bulletParticleSystem.Play();
-
-        var main = bulletParticleSystem.main;
-        yield return new WaitForSeconds(main.duration + main.startLifetime.constantMax);
-
-        DesactivateBullet();
+        DeactivateBullet();
     }
 }

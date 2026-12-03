@@ -1,7 +1,8 @@
+using DG.Tweening;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using DG.Tweening;
+using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -27,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Blink Settings")]
     [SerializeField] private float blinkDistance = 4f;
     [SerializeField] private float blinkCooldown = 1f;
+    [SerializeField] private float blinkWallMargin = 0.1f;
     [SerializeField] private CanvasGroup blackScreen;
     [SerializeField] private float fadeInTime = 0.1f;
     [SerializeField] private float blackHoldTime = 0.05f;
@@ -43,6 +45,7 @@ public class PlayerMovement : MonoBehaviour
     bool thrustRequested = false;
     Quaternion rightRotation;
     Quaternion leftRotation;
+    public float IdleTime { get; private set; }
 
 
     void OnEnable()
@@ -70,6 +73,8 @@ public class PlayerMovement : MonoBehaviour
         if (!isControlling) return;
         if (thrust.WasPressedThisFrame()) thrustRequested = true;
         if (blink.WasPressedThisFrame()) blinkRequested = true;
+        bool hasInput = thrust.IsPressed() || shoot.IsPressed() || blink.IsPressed() || move.ReadValue<float>() != 0f;
+        IdleTime = hasInput ? 0f : IdleTime + Time.deltaTime;
     }
 
     void FixedUpdate()
@@ -92,9 +97,8 @@ public class PlayerMovement : MonoBehaviour
         float direction = facingDirection;
 
         DOTween.Sequence()                                  // Hace la animación de fundido a negro
-            .Append(blackScreen.DOFade(1f, fadeInTime))                      
-            .AppendCallback(() =>                                            
-                rb.position += Vector3.right * (direction * blinkDistance))
+            .Append(blackScreen.DOFade(1f, fadeInTime))
+            .AppendCallback(() => BlinkTeleport(direction))
             .AppendInterval(blackHoldTime)                                   
             .Append(blackScreen.DOFade(0f, fadeOutTime))                     
             .SetLink(gameObject);
@@ -148,5 +152,35 @@ public class PlayerMovement : MonoBehaviour
     public void StopControlling()
     {
         isControlling = false;
+    }
+
+    private void BlinkTeleport(float direction)
+    {
+        Vector3 dir = Vector3.right * direction;
+        float distance = blinkDistance;
+
+        float nearest = float.MaxValue;
+        foreach (RaycastHit hit in rb.SweepTestAll(dir, blinkDistance, QueryTriggerInteraction.Collide))
+        {
+            Collider c = hit.collider;
+
+            if (c.CompareTag("Explosion")) continue;                    // Se puede atravesar
+            if (c.isTrigger && !c.CompareTag("LandingPad")) continue;   // triggers: solo bloquea LandingPad
+
+            if (hit.distance < nearest) nearest = hit.distance;
+        }
+
+        if (nearest < float.MaxValue)
+        {
+            distance = Mathf.Max(0f, nearest - blinkWallMargin);
+        }
+
+        rb.position += dir * distance;
+    }
+
+    public void ExitHouse()
+    {
+        Vector3 newPosition = rb.position + Vector3.right * (50 * moveSpeed * Time.fixedDeltaTime);
+        rb.MovePosition(newPosition);
     }
 }

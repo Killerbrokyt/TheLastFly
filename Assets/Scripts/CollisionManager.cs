@@ -7,12 +7,13 @@ public class CollisionManager : MonoBehaviour
     //[SerializeField] private AudioClip explosionAudio;
 
     [Header("Particles Settings")]
-    [SerializeField] private ParticleSystem landingParticleSystem;
     [SerializeField] private ParticleSystem explosionParticleSystem;
     AudioSource audioSource;
     PlayerMovement playerMovement;
     PlayerHealthManager playerHealthManager;
     PlayerShooting playerShooting;
+    [SerializeField] private GameController gameController;
+    [SerializeField] private float nextLevelDelay = 3f;
 
     private void Start()
     {
@@ -30,12 +31,6 @@ public class CollisionManager : MonoBehaviour
             {
                 case "LaunchPad":
                     Debug.Log("Empezo");
-                    break;
-                case "LandingPad":
-                    playerMovement.StopControlling();
-                    audioSource.Stop();
-                    audioSource.PlayOneShot(landingAudio);
-                    landingParticleSystem.Play();
                     break;
                 case "Explosion":
                     playerHealthManager.Impacted();
@@ -75,8 +70,20 @@ public class CollisionManager : MonoBehaviour
                     // Podria hacer sonido
                 }
                 break;
+            case "LandingPad":
+                StartCoroutine(GoToNextLevel());
+                break;
             default:
                 break;
         }
+    }
+    private IEnumerator GoToNextLevel()
+    {
+        playerMovement.StopControlling();
+        playerMovement.ExitHouse();
+        audioSource.Stop();
+        audioSource.PlayOneShot(landingAudio);
+        yield return new WaitForSeconds(nextLevelDelay);
+        gameController.NextLevel();
     }
 }

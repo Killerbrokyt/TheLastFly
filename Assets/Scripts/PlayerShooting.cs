@@ -19,6 +19,9 @@ public class PlayerShooting : MonoBehaviour
     private ObjectPool bulletPool;
 
     private float lastShotTime;
+    public int CurrentAmmo => currentAmmo;
+    public int MaxAmmo => maxAmmo;
+    public bool InfiniteAmmo => infiniteAmmo;
 
     private void Start()
     {

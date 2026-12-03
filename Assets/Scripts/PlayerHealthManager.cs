@@ -1,6 +1,8 @@
-using UnityEngine;
-using System.Collections;
 using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealthManager : MonoBehaviour
 {
@@ -12,14 +14,20 @@ public class PlayerHealthManager : MonoBehaviour
     private bool isInvulnerable = false;
     AudioSource audioSource;
     [SerializeField] private AudioClip explosionAudio;
+    [SerializeField] private float deathDelay = 3f;
     PlayerMovement playerMovement;
 
     [Header("Invulnerability Effect")]
     [SerializeField] private Renderer [] shipRenderers;
     [SerializeField] private Color invulnerableColor = new Color(0.5f, 0.1f, 0.1f);
     [SerializeField] private int flashCount = 4;
+    
+    [Header("Damage Sound")]
+    [SerializeField] private AudioClip damageAudio;
+    [SerializeField] private AudioSource sfxSource;
 
     private Color [] originalColors;
+    public float HealthPercent => max_Health > 0 ? (float)current_health / max_Health : 0f;
 
     private void Start()
     {
@@ -39,11 +47,12 @@ public class PlayerHealthManager : MonoBehaviour
         if (isInvulnerable) return;
         current_health -= impactDamage;
         Debug.Log("Vida: " + current_health.ToString());
+        if (damageAudio != null) sfxSource.PlayOneShot(damageAudio);
         audioSource.Stop();
         audioSource.PlayOneShot(explosionAudio);
         if(current_health <= 0)
         {
-            playerMovement.StopControlling();
+            StartCoroutine(GetDeath());
             return;
         }
         StartCoroutine(Invulnerability());
@@ -87,5 +96,12 @@ public class PlayerHealthManager : MonoBehaviour
     public bool HaveMaxHealth()
     {
         return current_health == max_Health;
+    }
+
+    private IEnumerator GetDeath()
+    {
+        playerMovement.StopControlling();
+        yield return new WaitForSeconds(deathDelay);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

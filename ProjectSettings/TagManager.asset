@@ -10,6 +10,8 @@ TagManager:
   - Recharge
   - Bomb
   - Heal
+  - Obstacle
+  - MapLimits
   layers:
   - Default
   - TransparentFX
