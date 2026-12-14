@@ -3219,7 +3219,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 126387429}
         m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: GoToCredits
+        m_MethodName: QuitGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3995,6 +3995,18 @@ PrefabInstance:
     - target: {fileID: 4129463865059495789, guid: 11ee6db9d85c0be438c92ee63420f703, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8717189170020452401, guid: 11ee6db9d85c0be438c92ee63420f703, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 758285907}
+    - target: {fileID: 8717189170020452401, guid: 11ee6db9d85c0be438c92ee63420f703, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ClosePanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 8717189170020452401, guid: 11ee6db9d85c0be438c92ee63420f703, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: VolumeSettings, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 9036524453872723115, guid: 11ee6db9d85c0be438c92ee63420f703, type: 3}
       propertyPath: m_Name
